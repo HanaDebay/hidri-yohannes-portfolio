@@ -588,7 +588,7 @@
           <li><a href="#contact" class="nav__link">Contact</a></li>
           <li class="nav__indicator" id="navIndicator" aria-hidden="true"></li>
         </ul>
-        <a data-cv hidden href="assets/Hidri-Yohannes-CV.pdf" class="btn btn--outline btn--sm" download>
+        <a href="assets/Hidri-Yohannes-CV.pdf" class="btn btn--outline btn--sm" download>
           <svg aria-hidden="true"><use href="#i-download"/></svg>Download CV
         </a>
       </div>
@@ -615,7 +615,7 @@
 
           <div class="hero__ctas reveal" data-delay="3">
             <a href="#projects" class="btn btn--primary">Explore My Projects <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a data-cv hidden href="assets/Hidri-Yohannes-CV.pdf" class="btn btn--outline" download><svg aria-hidden="true"><use href="#i-download"/></svg>Download CV</a>
+            <a href="assets/Hidri-Yohannes-CV.pdf" class="btn btn--outline" download><svg aria-hidden="true"><use href="#i-download"/></svg>Download CV</a>
             <a href="mailto:yohanneshidri@gmail.com" class="btn btn--soft"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email Me</a>
           </div>
 
@@ -932,7 +932,7 @@
             <a href="mailto:yohanneshidri@gmail.com" class="contact-info__email" id="emailText">yohanneshidri@gmail.com</a>
             <div class="contact-info__row">
               <button type="button" class="btn btn--light btn--sm" id="copyEmail"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy Email</button>
-              <a data-cv hidden href="assets/Hidri-Yohannes-CV.pdf" class="btn btn--ghost-light btn--sm" download><svg aria-hidden="true"><use href="#i-download"/></svg>Download CV</a>
+              <a href="assets/Hidri-Yohannes-CV.pdf" class="btn btn--ghost-light btn--sm" download><svg aria-hidden="true"><use href="#i-download"/></svg>Download CV</a>
             </div>
             <hr>
             <p class="contact-info__label">Elsewhere online</p>
@@ -1039,16 +1039,6 @@
         if (img.complete && img.naturalWidth === 0) fail();
         img.addEventListener("error", fail);
       });
-
-      /* ---------- 1b. Show "Download CV" buttons ONLY if the PDF really exists ---------- */
-      if (location.protocol.indexOf("http") === 0 && window.fetch) {
-        fetch("assets/Hidri-Yohannes-CV.pdf", { method: "HEAD", cache: "no-store" }).then(function (res) {
-          var type = (res.headers.get("content-type") || "").toLowerCase();
-          if (res.ok && type.indexOf("text/html") === -1) {
-            document.querySelectorAll("[data-cv]").forEach(function (el) { el.hidden = false; });
-          }
-        }).catch(function () { /* keep hidden */ });
-      }
 
       /* ---------- 2. Year ---------- */
       document.getElementById("year").textContent = new Date().getFullYear();
